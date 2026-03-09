@@ -1,0 +1,85 @@
+/* ตกแต่งแบนเนอร์ เพิ่ม Overlay ให้ตัวหนังสืออ่านง่ายขึ้น */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                        url('https://cdn.pixabay.com/photo/2025/10/02/09/24/snail-9868046_1280.jpg'); /* เปลี่ยนรูปได้ */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* ทำ Parallax Effect ตอนเลื่อนจอ */
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+        .banner h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 80px 0;
+            background-color: #f8f9fa; /* พื้นหลังสีเทาอ่อนๆ ให้ตัดกับแบนเนอร์ */
+        }
+
+        /* เอฟเฟกต์ตอนเอาเมาส์ชี้การ์ด (Hover) */
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px); /* ลอยขึ้น 10px */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important; /* เพิ่มเงา */
+        }
+        .card-img-top {
+            height: 250px;
+            object-fit: cover; /* ทำให้รูปไม่เบี้ยว */
+        }
+        
+        /* ตกแต่ง Footer */
+        .social-icons a {
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: #0d6efd !important; /* เปลี่ยนเป็นสีฟ้าตอนชี้ */
+        }
+        .navbar {
+            transition: all 0.3s ease;
+            background-color: rgba(33, 37, 41, 0.95) !important; /* ทำให้พื้นหลังโปร่งแสงนิดๆ ดูหรูขึ้น */
+            backdrop-filter: blur(10px); /* เอฟเฟกต์เบลอพื้นหลัง */
+        }
+        
+        .navbar-brand {
+            letter-spacing: 1px; /* ขยายระยะห่างตัวอักษรโลโก้ให้ดูแพง */
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            padding-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        /* เอฟเฟกต์เส้นใต้เวลาเอาเมาส์ชี้ (ไม่รวมปุ่มติดต่อเรา) */
+        .nav-item:not(:last-child) .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: #0d6efd; /* สีฟ้า Bootstrap */
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+
+        .nav-item:not(:last-child) .nav-link:hover::after {
+            width: 80%; /* ขยายเส้นใต้ตอนเอาเมาส์ชี้ */
+        }
+
+        .nav-item:not(:last-child) .nav-link:hover {
+            color: #fff !important; /* ตัวหนังสือสว่างขึ้นตอนชี้ */
+        }
